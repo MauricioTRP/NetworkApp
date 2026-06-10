@@ -1,0 +1,119 @@
+package com.softserveacademy.networking.presentation
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.softserveacademy.networking.domain.Pokemon
+
+@Composable
+fun PokemonCardState(
+    viewModel: PokemonViewModel,
+    modifier: Modifier
+) {
+    val uiState = viewModel.uiState.collectAsState()
+
+    LaunchedEffect(uiState) {
+        viewModel.loadPikachu()
+    }
+
+    PokemonCard(uiState.value, modifier)
+}
+
+@Composable
+fun PokemonCard(state: UIState, modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        when {
+            state.isLoading -> {
+                CircularProgressIndicator()
+            }
+
+            state.error != null -> {
+                Text(
+                    text = "Error: ${state.error}",
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            }
+
+            state.pokemon != null -> {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .padding(16.dp)
+                            .fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = state.pokemon.name.replaceFirstChar { it.uppercase() },
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = "Height: ${state.pokemon.height}",
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                        Text(
+                            text = "ID: ${state.pokemon.id}",
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                    }
+                }
+            }
+
+            else -> {
+                Text(text = "Search for a Pokemon!")
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun PokemonCardPreview() {
+    PokemonCard(
+        state = UIState(
+            pokemon = Pokemon(name = "bulbasaur", height = 7, id = 1)
+        )
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+fun PokemonCardLoadingPreview() {
+    PokemonCard(
+        state = UIState(isLoading = true)
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+fun PokemonCardErrorPreview() {
+    PokemonCard(
+        state = UIState(error = "Failed to load Pokemon")
+    )
+}

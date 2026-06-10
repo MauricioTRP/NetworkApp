@@ -6,15 +6,18 @@ import kotlinx.serialization.Serializable
 /**
  * Respuesta "plana" desde el API
  * Pero no es parte del dominio
+ *
+ * DTO: Data Transfer Object (Network)
+ * DAO: Data Access Object (Local Databases)
  */
 @Serializable
-data class PokemonDao(
+data class PokemonDTO(
     val name: String,
     val height: Int,
     val id: Int
 )
 
-fun PokemonDao.toDomain(): Pokemon {
+fun PokemonDTO.toDomain(): Pokemon {
     return Pokemon(
         name = this.name,
         height =  this.height,

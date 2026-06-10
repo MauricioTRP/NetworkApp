@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.softserveacademy.networking.presentation.PokemonCardState
 import com.softserveacademy.networking.ui.theme.NetworkingTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,8 +21,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             NetworkingTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
+                    PokemonCardState(
+                        viewModel = ,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
