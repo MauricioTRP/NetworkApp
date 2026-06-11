@@ -19,11 +19,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.softserveacademy.networking.domain.Pokemon
 
 @Composable
 fun PokemonCardState(
-    viewModel: PokemonViewModel,
+    viewModel: PokemonViewModel = viewModel(factory = PokemonViewModel.Factory),
     modifier: Modifier
 ) {
     val uiState = viewModel.uiState.collectAsState()

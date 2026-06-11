@@ -22,7 +22,6 @@ class MainActivity : ComponentActivity() {
             NetworkingTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     PokemonCardState(
-                        viewModel = ,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }

@@ -2,9 +2,11 @@ package com.softserveacademy.networking.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.softserveacademy.networking.NetworkingApp
 import com.softserveacademy.networking.domain.PokemonRepo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -12,7 +14,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class PokemonViewModel(
-    private val _repo: PokemonRepo
+    private val pokemonRepo: PokemonRepo
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(UIState())
     val uiState = _uiState.asStateFlow()
@@ -27,7 +29,7 @@ class PokemonViewModel(
             }
             try {
                 // Poblar el pokemon en el _uiState
-                val pokemon = _repo.getPokemonByName("pikachu")
+                val pokemon = pokemonRepo.getPokemonByName("pikachu")
 
                 _uiState.update {
                     it.copy(
@@ -53,7 +55,12 @@ class PokemonViewModel(
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
-                val repo = (this as )
+                val application = (this[APPLICATION_KEY] as NetworkingApp)
+                val repo = application.pokemonRepo
+
+                PokemonViewModel(
+                    pokemonRepo = repo
+                )
             }
         }
     }

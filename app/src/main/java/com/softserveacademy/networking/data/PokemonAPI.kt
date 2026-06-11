@@ -6,10 +6,10 @@ import retrofit2.http.Path
 interface PokemonAPI {
     // GET -> Obtiene información
     @GET("api/v2/pokemon")
-    suspend fun getPokemons() : Result<List<PokemonDTO>>
+    suspend fun getPokemons() : List<PokemonDTO>
 
     @GET("api/v2/pokemon/{name}")
     suspend fun getPokemonByName(
         @Path("name") name: String
-    ) : Result<PokemonDTO>
+    ) : PokemonDTO
 }
