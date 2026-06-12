@@ -37,25 +37,13 @@ fun PokemonCardState(
 }
 
 @Composable
-fun PokemonCard(state: UIState, modifier: Modifier = Modifier) {
+fun PokemonCard(state: UIStateSealed, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        when {
-            state.isLoading -> {
-                CircularProgressIndicator()
-            }
-
-            state.error != null -> {
-                Text(
-                    text = "Error: ${state.error}",
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyLarge
-                )
-            }
-
-            state.pokemon != null -> {
+        when(state) {
+            is UIStateSealed.Data -> {
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -69,52 +57,60 @@ fun PokemonCard(state: UIState, modifier: Modifier = Modifier) {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
+                        state.pokemon?.name?.replaceFirstChar { it.uppercase() }?.let {
+                            Text(
+                                text = it,
+                                style = MaterialTheme.typography.headlineMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
                         Text(
-                            text = state.pokemon.name.replaceFirstChar { it.uppercase() },
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = "Height: ${state.pokemon.height}",
+                            text = "Height: ${state.pokemon?.height}",
                             style = MaterialTheme.typography.bodyLarge
                         )
                         Text(
-                            text = "ID: ${state.pokemon.id}",
+                            text = "ID: ${state.pokemon?.id}",
                             style = MaterialTheme.typography.bodyLarge
                         )
                     }
                 }
             }
-
-            else -> {
-                Text(text = "Search for a Pokemon!")
+            is UIStateSealed.Error -> {
+                Text(
+                    text = "Error: ${state.msg}",
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyLarge
+                )
             }
+            is UIStateSealed.isLoading -> { CircularProgressIndicator() }
         }
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-fun PokemonCardPreview() {
-    PokemonCard(
-        state = UIState(
-            pokemon = Pokemon(name = "bulbasaur", height = 7, id = 1)
-        )
-    )
-}
 
-@Preview(showBackground = true)
-@Composable
-fun PokemonCardLoadingPreview() {
-    PokemonCard(
-        state = UIState(isLoading = true)
-    )
-}
+//@Preview(showBackground = true)
+//@Composable
+//@Composable
+//fun PokemonCardPreview() {
+//    PokemonCard(
+//        state = UIState(
+//            pokemon = Pokemon(name = "bulbasaur", height = 7, id = 1)
+//        )
+//    )
+//}
+//
+//@Preview(showBackground = true)
+//@Composable
+//fun PokemonCardLoadingPreview() {
+//    PokemonCard(
+//        state = UIState(isLoading = true)
+//    )
+//}
 
-@Preview(showBackground = true)
-@Composable
-fun PokemonCardErrorPreview() {
-    PokemonCard(
-        state = UIState(error = "Failed to load Pokemon")
-    )
-}
+//@Preview(showBackground = true)
+//@Composable
+//fun PokemonCardErrorPreview() {
+//    PokemonCard(
+//        state = UIState(error = "Failed to load Pokemon")
+//    )
+//}
